@@ -1,0 +1,360 @@
+/*
+ * TRAMANN LINGUA styles
+ *
+ * This stylesheet provides the visual appearance for the language learning
+ * website. Variables control light and dark themes, card styling and
+ * responsive layouts. A modern, premium look is achieved through subtle
+ * shadows, rounded corners and thoughtful spacing. Feel free to tweak the
+ * colours or sizes to suit your taste.
+ */
+
+:root {
+  --bg-color: #f5f5f5;
+  --text-color: #333333;
+  --card-bg: #ffffff;
+  --secondary-color: #f0f0f0;
+  --primary-color: #5a67d8; /* a calming purple for accent */
+}
+
+/* Dark theme overrides using CSS variables */
+body.dark {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --secondary-color: #2a2a2a;
+  --primary-color: #7f9cf5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Side menu styling */
+#menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 300px;
+  max-width: 80%;
+  background-color: var(--card-bg);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+#menu.active {
+  transform: translateX(0);
+}
+
+#menu .title {
+  font-size: 1.6em;
+  font-weight: 600;
+  opacity: 0.5;
+  margin: 20px;
+  text-align: left;
+}
+
+#menu .card {
+  padding: 15px;
+  margin: 10px 15px;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--secondary-color);
+  border-radius: 8px;
+}
+
+#menu label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9em;
+}
+
+#menu select,
+#menu input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  box-sizing: border-box;
+}
+
+#menu .darkmode-toggle {
+  display: flex;
+  align-items: center;
+  margin: 15px;
+}
+
+#menu .darkmode-toggle span {
+  flex: 1;
+  font-size: 0.9em;
+}
+
+#menu .darkmode-toggle input {
+  margin-left: auto;
+}
+
+#menu button {
+  width: calc(100% - 30px);
+  margin: 15px;
+  padding: 10px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#menu button:hover {
+  opacity: 0.9;
+}
+
+#menu .footer-links {
+  margin: 20px 15px;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+#menu .footer-links a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: opacity 0.2s;
+}
+
+#menu .footer-links a:hover {
+  opacity: 0.6;
+}
+
+/* Opacity variations for footer links */
+#menu .footer-links .low-opacity {
+  opacity: 0.2;
+}
+
+/* Main game area */
+#gameArea {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 60px;
+}
+
+/* Top bar with menu icon and points */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 500;
+}
+
+.top-bar .menu-icon {
+  font-size: 1.8em;
+  cursor: pointer;
+}
+
+.top-bar .points-display {
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+/* Game content wrapper */
+#gameContent {
+  margin-top: 20px;
+  width: 90%;
+  max-width: 600px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+/* Buttons for multiple choice answers */
+.option-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 8px;
+}
+
+.option-buttons button {
+  padding: 10px;
+  font-size: 1em;
+  background-color: var(--secondary-color);
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.option-buttons button:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Chart overlay styling */
+#chartOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#chartOverlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+#chartOverlay canvas {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 90%;
+  max-height: 60vh;
+}
+
+#chartOverlay .chart-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#chartOverlay .chart-tabs .tab {
+  padding: 5px 10px;
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#chartOverlay .chart-tabs .tab.active {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+#chartOverlay button {
+  margin-top: 10px;
+  padding: 8px 20px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#chartOverlay button:hover {
+  opacity: 0.9;
+}
+
+/* Word bank and selected word styling for ordering sentences */
+.word-bank,
+.word-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.word-card {
+  padding: 8px 12px;
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.word-card.selected {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Confetti effect container. Confetti pieces will be absolutely positioned within this. */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3000;
+}
+
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  opacity: 0.8;
+  animation: confetti-fall 2s linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #menu {
+    width: 100%;
+  }
+  #menu .title {
+    text-align: center;
+  }
+  .top-bar {
+    height: 60px;
+  }
+  .top-bar .menu-icon,
+  .top-bar .points-display {
+    font-size: 1.4em;
+  }
+}
