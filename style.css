@@ -1,52 +1,66 @@
-/*
- * TRAMANN LINGUA styles
- *
- * This stylesheet provides the visual appearance for the language learning
- * website. Variables control light and dark themes, card styling and
- * responsive layouts. A modern, premium look is achieved through subtle
- * shadows, rounded corners and thoughtful spacing. Feel free to tweak the
- * colours or sizes to suit your taste.
- */
-
-:root {
-  --bg-color: #f5f5f5;
-  --text-color: #333333;
+﻿:root {
+  --bg-color: #eef3f7;
+  --bg-accent: #d9ecff;
+  --text-color: #0f1f2f;
   --card-bg: #ffffff;
-  --secondary-color: #f0f0f0;
-  --primary-color: #5a67d8; /* a calming purple for accent */
+  --muted-bg: #f3f7fb;
+  --muted-border: #c5d5e5;
+  --primary-color: #0c82d8;
+  --primary-strong: #0667ae;
+  --success-color: #119c5f;
+  --danger-color: #dd3f3f;
+  --shadow: 0 18px 45px rgba(7, 30, 61, 0.12);
 }
 
-/* Dark theme overrides using CSS variables */
 body.dark {
-  --bg-color: #121212;
-  --text-color: #e0e0e0;
-  --card-bg: #1e1e1e;
-  --secondary-color: #2a2a2a;
-  --primary-color: #7f9cf5;
+  --bg-color: #0c1621;
+  --bg-accent: #17314b;
+  --text-color: #e7f0f8;
+  --card-bg: #132535;
+  --muted-bg: #193043;
+  --muted-border: #29506f;
+  --primary-color: #36b0ff;
+  --primary-strong: #1f91da;
+  --success-color: #2dcc84;
+  --danger-color: #ff6666;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
   min-height: 100vh;
+  font-family: 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif;
+  color: var(--text-color);
+  background:
+    radial-gradient(circle at 10% -10%, var(--bg-accent) 0%, transparent 40%),
+    radial-gradient(circle at 110% 15%, rgba(255, 213, 150, 0.25) 0%, transparent 36%),
+    var(--bg-color);
   overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
-/* Side menu styling */
+body.no-scroll {
+  overflow: hidden;
+}
+
 #menu {
   position: fixed;
   top: 0;
   left: 0;
-  height: 100%;
-  width: 300px;
-  max-width: 80%;
-  background-color: var(--card-bg);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
-  transform: translateX(-100%);
-  transition: transform 0.3s ease;
+  width: 360px;
+  max-width: 92vw;
+  height: 100dvh;
+  padding: 18px 14px 22px;
+  background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--muted-border);
+  box-shadow: var(--shadow);
+  transform: translateX(-102%);
+  transition: transform 0.25s ease;
   overflow-y: auto;
   z-index: 1000;
 }
@@ -56,267 +70,407 @@ body {
 }
 
 #menu .title {
-  font-size: 1.6em;
-  font-weight: 600;
-  opacity: 0.5;
-  margin: 20px;
-  text-align: left;
+  font-size: 1.42rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  margin: 4px 8px 14px;
 }
 
-#menu .card {
-  padding: 15px;
-  margin: 10px 15px;
-  border: 1px solid var(--secondary-color);
-  background-color: var(--secondary-color);
-  border-radius: 8px;
+.card {
+  margin: 10px 8px;
+  padding: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--muted-bg) 92%, transparent), color-mix(in srgb, var(--muted-bg) 75%, transparent));
+  border: 1px solid var(--muted-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--card-bg) 65%, transparent);
 }
 
 #menu label {
   display: block;
-  margin-bottom: 5px;
-  font-size: 0.9em;
+  margin-bottom: 7px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
 }
 
 #menu select,
-#menu input[type="number"] {
+#menu input[type='number'],
+.input-row input {
   width: 100%;
-  padding: 8px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  background-color: var(--card-bg);
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--muted-border);
+  background: var(--card-bg);
   color: var(--text-color);
-  box-sizing: border-box;
+  font-size: 0.98rem;
 }
 
-#menu .darkmode-toggle {
+#menu select:focus,
+#menu input[type='number']:focus,
+.input-row input:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary-color) 55%, white);
+  outline-offset: 1px;
+}
+
+.darkmode-toggle {
   display: flex;
   align-items: center;
-  margin: 15px;
-}
-
-#menu .darkmode-toggle span {
-  flex: 1;
-  font-size: 0.9em;
-}
-
-#menu .darkmode-toggle input {
-  margin-left: auto;
-}
-
-#menu button {
-  width: calc(100% - 30px);
-  margin: 15px;
-  padding: 10px;
-  background-color: var(--primary-color);
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-#menu button:hover {
-  opacity: 0.9;
-}
-
-#menu .footer-links {
-  margin: 20px 15px;
-  font-size: 0.8em;
-  line-height: 1.6;
-}
-
-#menu .footer-links a {
-  display: block;
-  text-decoration: none;
-  color: var(--text-color);
-  transition: opacity 0.2s;
-}
-
-#menu .footer-links a:hover {
-  opacity: 0.6;
-}
-
-/* Opacity variations for footer links */
-#menu .footer-links .low-opacity {
-  opacity: 0.2;
-}
-
-/* Main game area */
-#gameArea {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 60px;
-}
-
-/* Top bar with menu icon and points */
-.top-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 15px;
-  background-color: var(--card-bg);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  z-index: 500;
-}
-
-.top-bar .menu-icon {
-  font-size: 1.8em;
-  cursor: pointer;
-}
-
-.top-bar .points-display {
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 1em;
-}
-
-/* Game content wrapper */
-#gameContent {
-  margin-top: 20px;
-  width: 90%;
-  max-width: 600px;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   gap: 10px;
 }
 
-/* Buttons for multiple choice answers */
-.option-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
+.darkmode-toggle span {
+  flex: 1;
+  font-weight: 600;
+}
+
+button {
+  font-family: inherit;
+}
+
+#menu button,
+.option-buttons button,
+.input-row button,
+.action-row button,
+#chartOverlay button,
+.word-card,
+.menu-icon,
+.points-display {
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+#menu button,
+.input-row button,
+.action-row button,
+#chartOverlay button {
+  background: linear-gradient(180deg, var(--primary-color), var(--primary-strong));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 11px 14px;
+}
+
+#menu button {
+  width: calc(100% - 16px);
+  margin: 12px 8px;
+}
+
+#menu button:hover,
+.input-row button:hover,
+.action-row button:hover,
+#chartOverlay button:hover {
+  transform: translateY(-1px);
+}
+
+.footer-links {
+  margin: 16px 8px 6px;
+  display: grid;
   gap: 8px;
 }
 
-.option-buttons button {
-  padding: 10px;
-  font-size: 1em;
-  background-color: var(--secondary-color);
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+.footer-links a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-color);
+  opacity: 0.82;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
 }
 
-.option-buttons button:hover {
-  background-color: var(--primary-color);
-  color: #ffffff;
+.footer-links a:hover {
+  opacity: 0.54;
 }
 
-/* Chart overlay styling */
-#chartOverlay {
+a:hover {
+  opacity: 0.74;
+}
+
+#menuBackdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
+  inset: 0;
+  background: rgba(7, 20, 33, 0.5);
+  backdrop-filter: blur(1px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 900;
+}
+
+#menuBackdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#gameArea {
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 72px 14px 26px;
 }
 
-#chartOverlay.active {
-  visibility: visible;
-  opacity: 1;
-}
-
-#chartOverlay canvas {
-  background-color: var(--card-bg);
-  padding: 20px;
-  border-radius: 8px;
-  max-width: 90%;
-  max-height: 60vh;
-}
-
-#chartOverlay .chart-tabs {
+.top-bar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 54px;
   display: flex;
-  gap: 5px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  background: color-mix(in srgb, var(--card-bg) 84%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--muted-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  z-index: 500;
 }
 
-#chartOverlay .chart-tabs .tab {
-  padding: 5px 10px;
-  background-color: var(--secondary-color);
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.8em;
-  transition: background-color 0.2s, color 0.2s;
+.menu-icon,
+.points-display {
+  background: transparent;
+  color: var(--text-color);
+  padding: 9px 12px;
+  font-weight: 700;
 }
 
-#chartOverlay .chart-tabs .tab.active {
-  background-color: var(--primary-color);
-  color: #ffffff;
+.menu-icon {
+  font-size: 1.5rem;
 }
 
-#chartOverlay button {
+.points-display {
+  font-size: 0.95rem;
+}
+
+#gameContent {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.translation-card,
+.empty-state {
+  width: 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card-bg) 96%, white), color-mix(in srgb, var(--card-bg) 90%, var(--muted-bg)));
+  border: 1px solid var(--muted-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  text-align: center;
+}
+
+.exercise-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.translation-row {
   margin-top: 10px;
-  padding: 8px 20px;
-  background-color: var(--primary-color);
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
 }
 
-#chartOverlay button:hover {
-  opacity: 0.9;
+.lang-chip {
+  background: var(--muted-bg);
+  border: 1px solid var(--muted-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-/* Word bank and selected word styling for ordering sentences */
-.word-bank,
-.word-selected {
+.lang-arrow {
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+.exercise-prompt {
+  margin-top: 14px;
+  font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.exercise-prompt.emoji {
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+}
+
+.option-buttons {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+}
+
+.option-buttons button {
+  padding: 12px;
+  background: var(--muted-bg);
+  border: 1px solid var(--muted-border);
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.option-buttons button:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.input-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.input-row button,
+.action-row button {
+  min-width: 114px;
+}
+
+.word-selected,
+.word-bank {
+  width: 100%;
+  min-height: 58px;
+  border: 1px dashed var(--muted-border);
+  border-radius: 14px;
+  padding: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 7px;
   justify-content: center;
+  align-items: center;
+  background: var(--card-bg);
 }
 
 .word-card {
-  padding: 8px 12px;
-  background-color: var(--secondary-color);
-  border-radius: 4px;
-  border: 1px solid #cccccc;
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 0.2s, color 0.2s;
+  background: var(--muted-bg);
+  border: 1px solid var(--muted-border);
+  padding: 9px 12px;
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.word-card:hover {
+  transform: translateY(-1px);
 }
 
 .word-card.selected {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
 }
 
-/* Confetti effect container. Confetti pieces will be absolutely positioned within this. */
+.word-card.matched {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.match-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.match-column {
+  display: grid;
+  gap: 8px;
+}
+
+.action-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.empty-state {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#chartOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 14, 24, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 2200;
+}
+
+#chartOverlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.chart-panel {
+  width: min(900px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--muted-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chart-tabs .tab {
+  border: 1px solid var(--muted-border);
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: var(--muted-bg);
+  color: var(--text-color);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.chart-tabs .tab.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.chart-canvas-wrap {
+  height: min(55vh, 420px);
+  border: 1px solid var(--muted-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  padding: 10px;
+}
+
 .confetti-container {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 3000;
@@ -324,11 +478,28 @@ body {
 
 .confetti {
   position: absolute;
+  top: -10px;
   width: 8px;
   height: 8px;
-  background-color: var(--primary-color);
-  opacity: 0.8;
-  animation: confetti-fall 2s linear forwards;
+  border-radius: 2px;
+  opacity: 0.85;
+  animation: confetti-fall 2.2s linear forwards;
+}
+
+.levelup-message {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3001;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--muted-border);
+  background: var(--card-bg);
+  color: var(--primary-color);
+  font-size: clamp(1.4rem, 5vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
 }
 
 @keyframes confetti-fall {
@@ -337,24 +508,49 @@ body {
     opacity: 1;
   }
   100% {
-    transform: translateY(100vh) rotate(720deg);
+    transform: translateY(106vh) rotate(720deg);
     opacity: 0;
   }
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
+body.flash-correct {
+  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--success-color) 70%, transparent);
+}
+
+body.flash-wrong {
+  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--danger-color) 70%, transparent);
+}
+
+@media (max-width: 760px) {
   #menu {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .top-bar {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+  }
+
+  #gameArea {
+    padding: 68px 10px 18px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row button,
+  .action-row button {
     width: 100%;
   }
-  #menu .title {
-    text-align: center;
+
+  .match-grid {
+    grid-template-columns: 1fr;
   }
-  .top-bar {
-    height: 60px;
-  }
-  .top-bar .menu-icon,
-  .top-bar .points-display {
-    font-size: 1.4em;
+
+  .chart-canvas-wrap {
+    height: 42vh;
   }
 }
